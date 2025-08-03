@@ -4,12 +4,13 @@ module Network.ONCRPC.XDR.Cabal
   ) where
 
 import           Data.Char (toLower)
+import           Data.Coerce
 import           Data.List (intercalate, isPrefixOf)
 import           Data.Maybe (fromMaybe, mapMaybe)
 import           Distribution.PackageDescription (BuildInfo(customFieldsBI))
 import           Distribution.Verbosity (Verbosity)
 import           Distribution.Simple.LocalBuildInfo (LocalBuildInfo, ComponentLocalBuildInfo)
-import           Distribution.Simple.PreProcess (PreProcessor(..), PPSuffixHandler)
+import           Distribution.Simple.PreProcess (PreProcessor(..), PPSuffixHandler, Suffix(..))
 import           Distribution.Simple.Utils (info)
 import           System.FilePath ((</>), dropExtension, splitDirectories)
 
@@ -57,4 +58,4 @@ ppRPCGen bi _ _ = PreProcessor
 -- Note that this will override the default alex @.x@ file handler.
 -- You can also specify custom cabal fields corresponding to 'ReidentOptions' and command-line flags prefixed with @x-rpcgen-@: @{upper,lower}-prefix@, @join-{field,procedure}@, and @{field,procedure}s-unique}@.
 ppRPCGenSuffixHandler :: PPSuffixHandler
-ppRPCGenSuffixHandler = ("x", ppRPCGen)
+ppRPCGenSuffixHandler = (coerce "x", ppRPCGen)
